@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>梁杰财家属捐款实时追踪 | Justice for Jacky</title>
+<meta name="description" content="梁杰财（Jacky Liang Jie Cai）家属 GoFundMe 捐款实时追踪：已筹金额、目标进度、捐款笔数与大额捐款榜。数据来源 GoFundMe 原页。">
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --text:#e8e6e1; --muted:#9aa0ab; --accent:#c9a86a; --green:#7fb069; --red:#c96a5a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; line-height:1.65; }
+  .wrap { max-width:860px; margin:0 auto; padding:20px 16px 48px; }
+  header { text-align:center; padding:28px 8px 8px; }
+  header h1 { font-size:28px; margin:0 0 6px; letter-spacing:.02em; }
+  header .sub { color:var(--muted); font-size:14px; }
+  header .sub-en { color:var(--accent); font-size:13px; letter-spacing:.12em; text-transform:uppercase; margin-top:4px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin:18px 0; }
+  .total-label { color:var(--muted); font-size:13px; }
+  .total { font-size:44px; font-weight:800; line-height:1.15; margin:4px 0; font-variant-numeric:tabular-nums; }
+  .total small { font-size:18px; font-weight:600; color:var(--muted); }
+  .goal-line { color:var(--muted); font-size:14px; }
+  .bar { height:12px; background:#262b36; border-radius:999px; overflow:hidden; margin:14px 0 8px; }
+  .bar > div { height:100%; width:0; background:var(--accent); border-radius:999px; transition:width .6s ease; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px 24px; color:var(--muted); font-size:14px; }
+  .meta b { color:var(--text); font-variant-numeric:tabular-nums; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px; }
+  button { cursor:pointer; border:1px solid var(--line); background:#222633; color:var(--text); border-radius:8px; padding:9px 14px; font-size:14px; }
+  button:disabled { opacity:.55; cursor:default; }
+  .donate-btn { display:inline-block; background:var(--accent); color:#14100a; border-color:var(--accent); font-weight:700; text-decoration:none; border-radius:8px; padding:11px 18px; font-size:15px; }
+  .status { font-size:13px; color:var(--muted); margin-top:10px; }
+  .status.ok { color:var(--green); }
+  .status.bad { color:var(--red); }
+  h2 { font-size:19px; margin:0 0 10px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:9px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  td.amount { text-align:right; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  th.amount { text-align:right; }
+  .tag { display:inline-block; font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:1px 8px; margin-left:6px; white-space:nowrap; }
+  .note { font-size:13px; color:var(--muted); }
+  .timeline { list-style:none; margin:0; padding:0; }
+  .timeline li { padding:8px 0 8px 18px; border-left:2px solid var(--line); position:relative; font-size:14px; }
+  .timeline li::before { content:""; position:absolute; left:-6px; top:16px; width:10px; height:10px; border-radius:50%; background:var(--accent); }
+  .timeline time { color:var(--muted); font-size:13px; display:block; }
+  ul.help { margin:8px 0 0; padding-left:20px; }
+  ul.help li { margin:6px 0; }
+  footer { color:var(--muted); font-size:13px; border-top:1px solid var(--line); margin-top:28px; padding-top:16px; }
+  footer a { color:var(--accent); }
+  a { color:var(--accent); }
+  @media (max-width:560px) {
+    header h1 { font-size:23px; }
+    .total { font-size:36px; }
+    .card { padding:16px; }
+    td.time, th.time { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>梁杰财家属捐款实时追踪</h1>
+    <div class="sub">为在纽约地铁遇袭离世的 42 岁华人厨师梁杰财（Jacky）家属筹款</div>
+    <div class="sub-en">Justice for Jacky — Honor His Life and Support His Family</div>
+  </header>
+
+  <section class="card" aria-label="筹款进度">
+    <div class="total-label">已筹金额（美元）</div>
+    <div class="total"><small>$</small><span id="total">—</span></div>
+    <div class="goal-line">目标 <span id="goal">—</span> · 已完成 <span id="pct">—</span></div>
+    <div class="bar" role="progressbar" aria-label="筹款进度"><div id="bar"></div></div>
+    <div class="meta">
+      <span>捐款笔数 <b id="count">—</b></span>
+      <span>更新时间 <b id="updated">—</b></span>
+      <span>刷新间隔 <b>60 秒</b></span>
+    </div>
+    <div class="actions">
+      <a class="donate-btn" href="https://www.gofundme.com/f/help-liang-jiecais-family-after-the-brutal-brooklyn-subway" target="_blank" rel="noopener">去 GoFundMe 原页捐款</a>
+      <button id="refreshBtn" type="button">手动刷新</button>
+    </div>
+    <div class="status" id="status">正在加载实时数据……</div>
+  </section>
+
+  <section class="card">
+    <h2>大额捐款榜</h2>
+    <p class="note">按金额从高到低排列。名单为 GoFundMe 原页显示的捐赠人署名，金额为美元。</p>
+    <table>
+      <thead><tr><th>#</th><th>捐赠人</th><th class="time">时间</th><th class="amount">金额</th></tr></thead>
+      <tbody id="donors"><tr><td colspan="4">加载中……</td></tr></tbody>
+    </table>
+    <p class="note" style="margin-top:12px;">说明：王嘉尔（Jackson Wang）、刘亦菲（Yifei Liu）等为 GoFundMe 显示署名，本人方暂未确认是否为本人捐款；其他姓名同样以原页显示为准，不作本人确认的认定。</p>
+  </section>
+
+  <section class="card">
+    <h2>事件经过</h2>
+    <p>梁杰财，42 岁，广东江门恩平人，布鲁克林一家粤菜馆的头厨。2026 年 11 月 24 日晚，他在下班后乘坐开往康尼岛方向的 D 线地铁回家途中遭到暴力袭击，脑部重创并接受紧急手术；经多日抢救，于 12 月 4 日中午 12 点 29 分被宣布脑死亡离世，法医认定死因为头部钝力伤引发的并发症，属他杀。</p>
+    <p>他是家里的主要经济支柱，每天在厨房工作 11 小时以上。家人包括妻子、11 岁的儿子和 75 岁的母亲，母亲与儿子身在中国。募捐由他的表亲、美军退伍军人 Jiming（Jimmy）Wu 发起，善款将用于家庭日常生计、子女与母亲的照料、未结清的医疗费用，以及亲属赴美奔丧的行程与后勤。</p>
+    <p class="note">案件涉及 3 名未成年嫌疑人（13、15、17 岁），均已被捕；其中两人的指控于 12 月 7 日升级为谋杀罪。以上以警方与官方通报为准。</p>
+  </section>
+
+  <section class="card">
+    <h2>筹款进展时间线</h2>
+    <ul class="timeline">
+      <li><time>2026-12-06</time>突破 400 万美元，超 6.7 万笔捐款。</li>
+      <li><time>2026-12-07 白天</time>约 480.1 万美元，76,516 笔，目标 570 万美元。</li>
+      <li><time>2026-12-07 晚</time>突破 500 万美元，达约 530 万美元。</li>
+      <li><time>2026-12-08</time>约 674 万美元，接近 10 万笔；当日目标为 710 万美元。</li>
+      <li><time>2026-12-08 18:29（北京时间）</time>超 690 万美元，超 10 万笔捐款。</li>
+      <li><time>2026-12-09 00:41（北京时间）</time>7,628,448 美元 / 目标 9,550,000 美元 / 106,554 笔。目标已从 710 万美元上调至 955 万美元。</li>
+      <li><time>2026-12-09 01:17（北京时间）</time>7,699,525 美元 / 目标 9,550,000 美元 / 107,607 笔（本次建站核查时抓取的原页数据）。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>善款用途</h2>
+    <ul class="help">
+      <li>家庭日常生计与生活稳定：房租、水电与基本开销，弥补永久失去主要收入的影响。</li>
+      <li>照料与抚养支持：11 岁儿子与 75 岁母亲的日常照料、医疗与基本保障。</li>
+      <li>未结清的医疗及自付费用：保险或受害者援助未能覆盖的部分。</li>
+      <li>亲属赴美行程与紧急后勤：机票、临时住宿、餐饮与本地交通，让亲属能赴美送别。</li>
+      <li>资金管理：由发起人 Jiming Wu 先行接收并直接分发给家属，用于上述用途与受扶养亲属的长期保障。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>数据来源：GoFundMe 原页 <a href="https://www.gofundme.com/f/help-liang-jiecais-family-after-the-brutal-brooklyn-subway" target="_blank" rel="noopener">Help LIANG jiecai's Family After the Brutal Brooklyn Subway</a>。本站仅做中文实时追踪与整理，不经手任何捐款；捐款请走原页。</p>
+    <p>金额均为美元（USD）。名人姓名为 GoFundMe 显示署名，不代表本人已确认。GoFundMe 一旦改版，后端解析可能失效，届时页面会显示快照并提示更新失败。</p>
+  </footer>
+</div>
+
+<script>
+// Fallback snapshot — verified from the GoFundMe page fetched 2026-12-09 01:17 CST.
+// Shown ONLY when the live /api/donate request fails. Never presented as live.
+const FALLBACK = {
+  currentAmount: 7699525,
+  goalAmount: 9550000,
+  donationCount: 107607,
+  updatedAt: "2026-12-09T01:17:00+08:00",
+  fallback: true,
+  topDonations: [
+    { name: "YUCHEN SUN", amount: 150000, createdAt: "2026-12-08T06:51:57-06:00" },
+    { name: "Eileen Gu", amount: 111111, createdAt: "2026-12-08T09:41:31-06:00" },
+    { name: "Jackson Wang", amount: 100000, createdAt: "2026-12-08T03:38:16-06:00", note: "GoFundMe 显示署名，本人方暂未确认" },
+    { name: "Yifei Liu", amount: 60000, createdAt: "2026-12-08T02:35:11-06:00", note: "GoFundMe 显示署名，本人方暂未确认" },
+    { name: "RUONING YIN", amount: 50000, createdAt: "2026-12-07T18:34:43-06:00" },
+    { name: "Michelle Yeoh Choo Kheng", amount: 25000, createdAt: "2026-12-07T22:44:41-06:00" },
+    { name: "Dong Wang", amount: 25000, createdAt: "2026-12-07T19:07:02-06:00" },
+    { name: "MARK TUAN", amount: 20000, createdAt: "2026-12-08T09:08:14-06:00" },
+    { name: "Dealmoon Dba", amount: 20000, createdAt: "2026-12-08T01:00:44-06:00" },
+    { name: "JIA YOU", amount: 20000, createdAt: "2026-12-07T23:57:01-06:00" }
+  ]
+};
+
+const totalEl = document.getElementById("total");
+const goalEl = document.getElementById("goal");
+const pctEl = document.getElementById("pct");
+const barEl = document.getElementById("bar");
+const countEl = document.getElementById("count");
+const updatedEl = document.getElementById("updated");
+const statusEl = document.getElementById("status");
+const donorsEl = document.getElementById("donors");
+const refreshBtn = document.getElementById("refreshBtn");
+
+function fmt(n) { return Number(n).toLocaleString("en-US"); }
+function fmtTime(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (isNaN(d)) return "—";
+  return d.toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+}
+function render(data, live) {
+  const pct = Math.min(100, data.currentAmount / data.goalAmount * 100);
+  totalEl.textContent = fmt(data.currentAmount);
+  goalEl.textContent = "$" + fmt(data.goalAmount);
+  pctEl.textContent = pct.toFixed(1) + "%";
+  barEl.style.width = pct + "%";
+  countEl.textContent = fmt(data.donationCount) + " 笔";
+  updatedEl.textContent = fmtTime(data.updatedAt) + "（北京时间）";
+  const rows = (data.topDonations || []).slice(0, 10).map((d, i) => {
+    const note = d.note ? '<span class="tag">' + d.note + "</span>" : "";
+    const name = d.name === "Jackson Wang" || d.name === "Yifei Liu"
+      ? d.name + '<span class="tag">署名未确认</span>' : d.name;
+    void note;
+    return "<tr><td>" + (i + 1) + "</td><td>" + name + "</td><td class=\"time\">" + fmtTime(d.createdAt) + "</td><td class=\"amount\">$" + fmt(d.amount) + "</td></tr>";
+  }).join("");
+  donorsEl.innerHTML = rows || '<tr><td colspan="4">暂无榜单数据</td></tr>';
+  if (live) {
+    statusEl.textContent = "更新成功：实时数据，60 秒后自动刷新。";
+    statusEl.className = "status ok";
+  } else {
+    statusEl.textContent = "更新失败：显示 2026-12-09 01:17 的快照数据，非实时。请稍后手动刷新，或直接打开 GoFundMe 原页查看。";
+    statusEl.className = "status bad";
+  }
+}
+
+let loading = false;
+async function load() {
+  if (loading) return;
+  loading = true;
+  refreshBtn.disabled = true;
+  statusEl.textContent = "正在更新……";
+  statusEl.className = "status";
+  try {
+    const res = await fetch("/api/donate", { cache: "no-store" });
+    const data = await res.json();
+    if (!res.ok || !data || data.ok !== true) throw new Error((data && data.error) || ("HTTP " + res.status));
+    render(data, true);
+  } catch (e) {
+    render(FALLBACK, false);
+  } finally {
+    loading = false;
+    refreshBtn.disabled = false;
+  }
+}
+
+refreshBtn.addEventListener("click", load);
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
